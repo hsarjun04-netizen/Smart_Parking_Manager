@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Manager Dashboard – Parked Vehicles</h1>
+{% if parked %}
+<table>
+  <tr><th>Vehicle Number</th><th>Slot Number</th><th>Entry Time</th></tr>
+  {% for s in parked %}
+  <tr><td>{{ s.vehicle }}</td><td>{{ s.number }}</td><td>{{ s.entry_time.strftime('%d-%b-%Y %H:%M') }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p>No vehicles are parked right now.</p>{% endif %}
+{% endblock %}

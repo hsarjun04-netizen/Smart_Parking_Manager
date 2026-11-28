@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Vehicle Exit</h1>
+<form method="post">
+  <label for="vehicle">Vehicle Number</label>
+  <input id="vehicle" name="vehicle" required>
+  <label for="exit_time">Exit Time (change it to test long stays)</label>
+  <input id="exit_time" name="exit_time" type="datetime-local" value="{{ default_time }}" required>
+  <button type="submit">Exit &amp; Calculate Charge</button>
+</form>
+{% if receipt %}
+<div class="receipt">
+  <h3>Receipt</h3>
+  <p>Vehicle: <b>{{ receipt.vehicle }}</b> &nbsp; Slot: <b>{{ receipt.slot }}</b></p>
+  <p>Entry: {{ receipt.entry.strftime('%d-%b-%Y %H:%M') }} &nbsp; Exit: {{ receipt.exit.strftime('%d-%b-%Y %H:%M') }}</p>
+  <p>Billed hours: {{ receipt.hours }}</p>
+  <p><b>Charge: Rs. {{ receipt.charge }}</b></p>
+</div>
+{% endif %}
+{% endblock %}

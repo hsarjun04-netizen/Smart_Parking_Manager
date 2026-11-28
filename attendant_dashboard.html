@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Attendant Dashboard</h1>
+<div class="cards">
+  <div class="card"><div class="num">{{ summary.free }}</div>Free Slots</div>
+  <div class="card"><div class="num">{{ summary.occupied }}</div>Occupied Slots</div>
+</div>
+<p>Cars – free: {{ summary.Car.free }}, occupied: {{ summary.Car.occupied }}<br>
+   Bikes – free: {{ summary.Bike.free }}, occupied: {{ summary.Bike.occupied }}</p>
+{% endblock %}

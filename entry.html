@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Vehicle Entry</h1>
+<form method="post">
+  <label for="vehicle">Vehicle Number</label>
+  <input id="vehicle" name="vehicle" placeholder="e.g. MH12AB1234" required>
+  <label for="type">Vehicle Type</label>
+  <select id="type" name="type"><option>Car</option><option>Bike</option></select>
+  <button type="submit">Allot Slot</button>
+</form>
+{% endblock %}

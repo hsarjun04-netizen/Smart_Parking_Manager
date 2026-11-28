@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Parking Slots</h1>
+<table>
+  <tr><th>Slot Number</th><th>Type</th><th>Status</th><th>Vehicle Number</th></tr>
+  {% for s in slots %}
+  <tr>
+    <td>{{ s.number }}</td><td>{{ s.type }}</td>
+    <td class="{{ 'Occupied' if s.vehicle else 'Free' }}">{{ 'Occupied' if s.vehicle else 'Free' }}</td>
+    <td>{{ s.vehicle or '-' }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
